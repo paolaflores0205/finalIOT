@@ -1,0 +1,45 @@
+spring:
+  application:
+    name: service-alertas-iot
+
+server:
+  port: 8045
+
+eureka:
+  instance:
+    prefer-ip-address: true
+    ip-address: 127.0.0.1
+    lease-renewal-interval-in-seconds: 10
+
+info:
+  app:
+    name: EurekaClient Simulacro service-alertas-iot
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,beans,loggers,info,circuitbreakers,circuitbreakerevents
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoint:
+    health:
+      show-details: always
+
+# TODO (Seccion B.2 - Resiliencia): configurar resilience4j para la instancia "filtrarDispositivo"
+# (ver Clase 13, diapositiva 27)
+resilience4j:
+  circuitbreaker:
+    metrics:
+      enabled: true
+    instances:
+      filtrarDispositivo:
+        slidingWindowSize: 10
+        minimum-number-of-calls: 5
+        failure-rate-threshold: 50
+        wait-duration-in-open-state: 10s
+        permitted-number-of-calls-in-half-open-state: 3
+        register-health-indicator: true
+
+

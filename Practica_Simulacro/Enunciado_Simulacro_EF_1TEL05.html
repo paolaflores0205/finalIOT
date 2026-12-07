@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulacro Examen Final - 1TEL05 - Microservicios IoT</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+      color: #1f2937;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.5;
+    }
+    .page {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      padding: 40px 48px;
+      border-radius: 8px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.08);
+    }
+    .print-bar {
+      max-width: 860px;
+      margin: 0 auto 14px auto;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+    .btn-print {
+      background: #0f4c81;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-print:hover { background: #0c3b66; }
+    .header-code {
+      text-align: right;
+      font-size: 12px;
+      color: #6b7280;
+    }
+    .header {
+      text-align: center;
+      border-bottom: 2px solid #111827;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+    }
+    .header h1 {
+      font-size: 17px;
+      margin: 0;
+      letter-spacing: 0.4px;
+    }
+    .header h2 {
+      font-size: 15px;
+      margin: 4px 0;
+      font-weight: 600;
+    }
+    .header .course {
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: underline;
+      margin-top: 8px;
+    }
+    .header .subtitle {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f4c81;
+      margin-top: 4px;
+    }
+    .badge-new {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #f59e0b;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    .badge-bonus {
+      display: inline-block;
+      background: #e0e7ff;
+      color: #3730a3;
+      border: 1px solid #6366f1;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 4px;
+      vertical-align: middle;
+      margin-left: 6px;
+    }
+    h3 {
+      font-size: 16px;
+      margin-top: 26px;
+      margin-bottom: 10px;
+      color: #111827;
+      border-left: 4px solid #0f4c81;
+      padding-left: 10px;
+    }
+    h4 {
+      font-size: 14.5px;
+      margin-top: 18px;
+      margin-bottom: 6px;
+      color: #1f2937;
+    }
+    .case-title {
+      text-align: center;
+      font-weight: 700;
+      font-size: 15px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 8px;
+      border-radius: 6px;
+      margin: 18px 0;
+    }
+    .diagram-box {
+      text-align: center;
+      margin: 18px 0;
+    }
+    .diagram-caption {
+      font-size: 12.5px;
+      color: #4b5563;
+      margin-top: 6px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 16px 0;
+      font-size: 13.5px;
+    }
+    th, td {
+      border: 1px solid #374151;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f1f5f9;
+      font-weight: 700;
+    }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12.5px;
+      overflow-x: auto;
+      margin: 4px 0;
+      line-height: 1.4;
+    }
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      background: #f1f5f9;
+      padding: 1px 5px;
+      border-radius: 3px;
+      font-size: 13px;
+    }
+    .method-line {
+      font-weight: 700;
+      margin: 8px 0 4px 0;
+    }
+    .gw-rule {
+      background: #f9fafb;
+      border: 1px solid #e5e7eb;
+      border-left: 4px solid #10b981;
+      padding: 10px 14px;
+      margin: 10px 0;
+      border-radius: 4px;
+      font-size: 14px;
+    }
+    .svc-green { color: #15803d; font-weight: 700; }
+    .note-box {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-left: 4px solid #2563eb;
+      padding: 12px 14px;
+      border-radius: 4px;
+      margin: 14px 0;
+      font-size: 13.5px;
+    }
+    .anexo {
+      margin-top: 32px;
+      padding-top: 18px;
+      border-top: 2px dashed #9ca3af;
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .print-bar { display: none; }
+      .page { box-shadow: none; padding: 12px 20px; max-width: 100%; }
+      .gw-rule, table, pre { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="print-bar">
+  <button class="btn-print" onclick="window.print()">Imprimir / Guardar como PDF</button>
+</div>
+
+<div class="page">
+  <div class="header-code">Simulacro de Práctica — 1TEL05</div>
+  <div class="header">
+    <h1>PONTIFICIA UNIVERSIDAD CATÓLICA DEL PERÚ</h1>
+    <h2>FACULTAD DE CIENCIAS E INGENIERÍA</h2>
+    <div class="course">SERVICIOS Y APLICACIONES PARA IOT (1TEL05)</div>
+    <div class="subtitle">SIMULACRO PARA EL EXAMEN FINAL — ARQUITECTURA DE MICROSERVICIOS</div>
+  </div>
+
+  <p><strong>Indicaciones generales:</strong></p>
+  <ul>
+    <li>En la carpeta <code>Final/Practica_Simulacro</code> se encuentra:
+      <ul>
+        <li>Proyectos base: <code>Proyectos_BASE/</code> (<code>EF_Prac_Service_Dispositivos</code>, <code>EF_Prac_Service_Alertas</code>, <code>EF_Prac_APIGateway</code>)</li>
+        <li>Base de datos: <code>Base_de_datos_IoT_Simulacro.sql</code></li>
+      </ul>
+    </li>
+    <li>Material de referencia: Diapositivas y repositorios de <strong>Clase 12</strong> (Eureka + OpenFeign) y <strong>Clase 13</strong> (Spring Cloud Gateway + Resilience4j + Swagger/OpenAPI).</li>
+    <li>Para el Discovery puede reutilizar su proyecto <strong>EurekaServer</strong> en el puerto <code>8761</code> (o crear uno nuevo).</li>
+  </ul>
+
+  <div class="case-title">CASO: Plataforma de Monitoreo de Dispositivos IoT con Microservicios</div>
+
+  <p>Se desea implementar un API para monitorear dispositivos IoT instalados en diversas zonas del campus, constituido por:</p>
+  <ul>
+    <li>Un Discovery (<strong>Eureka Server</strong>, puerto <code>8761</code>)</li>
+    <li>Un Gateway (<code>EF_Prac_APIGateway</code>, puerto <code>8085</code>)</li>
+    <li>Microservicio de Dispositivos (<code>EF_Prac_Service_Dispositivos</code>, puerto <code>8075</code>)</li>
+    <li>Microservicio de Alertas y Filtrado con Resiliencia (<code>EF_Prac_Service_Alertas</code>, puerto <code>8045</code>)</li>
+  </ul>
+
+  <div class="diagram-box">
+    <svg width="680" height="270" viewBox="0 0 680 270" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cliente -->
+      <rect x="20" y="38" width="90" height="48" rx="6" fill="#eff6ff" stroke="#1d4ed8" stroke-width="2"/>
+      <text x="65" y="66" text-anchor="middle" font-size="13" font-weight="700" fill="#1e3a8a">Cliente</text>
+
+      <!-- Gateway -->
+      <rect x="165" y="38" width="125" height="48" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+      <text x="227" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">API Gateway</text>
+      <text x="227" y="76" text-anchor="middle" font-size="11" fill="#166534">:8085</text>
+
+      <!-- Discovery -->
+      <rect x="395" y="38" width="150" height="48" rx="6" fill="#dcfce7" stroke="#15803d" stroke-width="2"/>
+      <text x="470" y="59" text-anchor="middle" font-size="13" font-weight="700" fill="#14532d">Eureka Discovery</text>
+      <text x="470" y="76" text-anchor="middle" font-size="11" fill="#166534">:8761</text>
+
+      <!-- Service Alertas -->
+      <rect x="380" y="122" width="180" height="52" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="470" y="144" text-anchor="middle" font-size="12.5" font-weight="700" fill="#78350f">service-alertas-iot</text>
+      <text x="470" y="162" text-anchor="middle" font-size="11" fill="#92400e">:8045 (Feign + Resilience4j)</text>
+
+      <!-- Service Dispositivos -->
+      <rect x="380" y="205" width="180" height="52" rx="6" fill="#f3e8ff" stroke="#7e22ce" stroke-width="2"/>
+      <text x="470" y="227" text-anchor="middle" font-size="12.5" font-weight="700" fill="#581c87">service-dispositivos-iot</text>
+      <text x="470" y="245" text-anchor="middle" font-size="11" fill="#6b21a8">:8075 (MySQL: iot_simulacro)</text>
+
+      <!-- Arrowhead marker -->
+      <defs>
+        <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#374151"/>
+        </marker>
+      </defs>
+
+      <!-- Arrows -->
+      <line x1="110" y1="62" x2="163" y2="62" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+      <line x1="290" y1="62" x2="393" y2="62" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+      <!-- Gateway to Alertas -->
+      <path d="M 227 86 L 227 148 L 378 148" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+      <!-- Gateway to Dispositivos -->
+      <path d="M 227 148 L 227 231 L 378 231" fill="none" stroke="#374151" stroke-width="2" marker-end="url(#arrow)"/>
+      <!-- Alertas to Dispositivos (Feign) -->
+      <line x1="470" y1="174" x2="470" y2="203" stroke="#b45309" stroke-width="2" marker-end="url(#arrow)"/>
+      <!-- Registro a Eureka (dashed) -->
+      <path d="M 560 148 L 620 148 L 620 62 L 547 62" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+      <path d="M 560 231 L 620 231 L 620 148" fill="none" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="5,4"/>
+    </svg>
+    <div class="diagram-caption">Figura 1: Arquitectura de microservicios IoT a implementar</div>
+  </div>
+
+  <!-- SECCION A -->
+  <h3>A. Microservicio de Dispositivos (<code>EF_Prac_Service_Dispositivos</code>)</h3>
+  <p>
+    Se tiene un microservicio base en el proyecto <strong>EF_Prac_Service_Dispositivos</strong> que usa el puerto <strong>8075</strong>,
+    se conecta a la base de datos MySQL <strong><code>iot_simulacro</code></strong> (<code>Base_de_datos_IoT_Simulacro.sql</code>) y tiene como
+    nombre de aplicación <strong><code>service-dispositivos-iot</code></strong>. Complete <code>application.yml</code> y <code>DispositivoController.java</code>
+    para habilitar las 4 operaciones siguientes:
+  </p>
+
+  <h4>1. Listar todos los dispositivos</h4>
+  <div class="method-line">Método: <code>GET /iot/dispositivo/</code></div>
+  <p>Ejemplo: <code>http://localhost:8075/iot/dispositivo/</code></p>
+  <table>
+    <tr><th style="width:18%">Response</th><th style="width:20%">Campo</th><th>Detalle</th></tr>
+    <tr><td rowspan="3">Respuesta OK</td><td>HEADER</td><td>HTTP/ 200 OK</td></tr>
+    <tr><td>CONTENT-TYPE</td><td>application/json</td></tr>
+    <tr><td>BODY</td><td><pre>[
+  {
+    "id": 101,
+    "nombre": "SensorTemp_A1",
+    "tipo": "Temperatura",
+    "ipLocal": "192.168.10.11",
+    "estado": "ACTIVO",
+    "zona": {
+      "id": "Z_LAB1",
+      "nombreZona": "Laboratorio Telecomunicaciones",
+      "piso": "Piso 1",
+      "capacidadMax": 30
+    }
+  },
+  ...
+]</pre></td></tr>
+  </table>
+
+  <h4>2. Listar dispositivos ordenados por campo</h4>
+  <div class="method-line">Método: <code>GET /iot/dispositivo/ordenarpor/{campo}</code></div>
+  <p>Retorna la lista en formato JSON ordenada de forma <strong>ascendente</strong> según el campo especificado.</p>
+  <table>
+    <tr><th>Campo</th><th>Tipo</th><th>Valores permitidos</th></tr>
+    <tr><td><code>campo</code></td><td>String</td><td><code>nombre</code>, <code>tipo</code>, <code>zona</code> (ordena por <code>zona.nombreZona</code>)</td></tr>
+  </table>
+  <p>Ejemplo: <code>http://localhost:8075/iot/dispositivo/ordenarpor/nombre</code></p>
+
+  <h4>3. Información de un dispositivo</h4>
+  <div class="method-line">Método: <code>GET /iot/dispositivo/{id}</code></div>
+  <p>Retorna el detalle JSON del dispositivo correspondiente al <code>id</code> indicado. Ejemplo: <code>http://localhost:8075/iot/dispositivo/105</code></p>
+
+  <h4>4. Registrar un nuevo dispositivo</h4>
+  <div class="method-line">Método: <code>POST /iot/dispositivo</code></div>
+  <table>
+    <tr><th style="width:20%">Solicitud</th><th style="width:18%">Tipo</th><th>Ejemplo de Request Body</th></tr>
+    <tr><td>Body</td><td>JSON</td><td><pre>{
+  "id": 111,
+  "nombre": "SensorCO2_A3",
+  "tipo": "Gas",
+  "ipLocal": "192.168.10.15",
+  "estado": "ACTIVO",
+  "zona": {
+    "id": "Z_LAB1"
+  }
+}</pre></td></tr>
+  </table>
+  <p><strong>Respuesta OK (HTTP 201 Created):</strong> <code>{ "id": 111 }</code></p>
+
+  <!-- SECCION B -->
+  <h3>B. Microservicio de Alertas y Filtrado (<code>EF_Prac_Service_Alertas</code>)</h3>
+  <p>
+    Implementado en el proyecto <strong>EF_Prac_Service_Alertas</strong>, corre en el puerto <strong>8045</strong>, se registra con el nombre
+    <strong><code>service-alertas-iot</code></strong> y consume a <code>service-dispositivos-iot</code> mediante <strong>OpenFeign</strong>.
+  </p>
+
+  <h4>1. Filtrar por letra inicial y ordenar descendentemente</h4>
+  <div class="method-line">Método: <code>GET /iot/filtrardispositivo/{letra}/{campo}</code></div>
+  <p>
+    Utilizando <code>service-dispositivos-iot</code> (vía <code>DispositivoClient</code>), retorna la lista JSON de dispositivos ordenados de forma
+    <strong>descendente</strong> según <code>campo</code> (<code>nombre</code>, <code>tipo</code> o <code>zona</code>) y cuyo valor en ese campo
+    comience con <code>letra</code> (<strong>sin importar si es mayúscula o minúscula</strong>).
+  </p>
+  <p>Ejemplo: <code>http://localhost:8045/iot/filtrardispositivo/s/nombre</code></p>
+  <table>
+    <tr><th style="width:18%">Response</th><th style="width:20%">Campo</th><th>Detalle</th></tr>
+    <tr><td rowspan="2">Respuesta OK</td><td>HEADER</td><td>HTTP/ 200 OK — <code>application/json</code></td></tr>
+    <tr><td>BODY</td><td><pre>[
+  { "id": 104, "nombre": "SensorTemp_B2", ... },
+  { "id": 101, "nombre": "SensorTemp_A1", ... },
+  { "id": 110, "nombre": "SensorLuz_B3",  ... },
+  { "id": 102, "nombre": "SensorHum_A2",  ... },
+  { "id": 106, "nombre": "SensorGas_C2",  ... }
+]</pre></td></tr>
+  </table>
+
+  <h4>2. Tolerancia a fallos con Resilience4j (Circuit Breaker) <span class="badge-new">TEMA NUEVO CLASE 13</span></h4>
+  <p>
+    En <code>AlertaController.java</code>, proteja la llamada a <code>service-dispositivos-iot</code> usando <code>CircuitBreakerFactory</code>
+    con una instancia llamada <strong><code>filtrarDispositivo</code></strong> (como en la Clase 13, diapositivas 25–29):
+  </p>
+  <ul>
+    <li>Si <code>service-dispositivos-iot</code> se apaga o falla, el endpoint <strong>no debe lanzar error 500</strong>, sino responder el siguiente JSON de respaldo (fallback):
+      <pre>{"mensaje": "Servicio de dispositivos no disponible, intente luego"}</pre>
+    </li>
+    <li>Configure en <code>application.yml</code> los parámetros de <code>resilience4j.circuitbreaker.instances.filtrarDispositivo</code>:
+      <code>sliding-window-size: 10</code>, <code>minimum-number-of-calls: 5</code>, <code>failure-rate-threshold: 50</code>,
+      <code>wait-duration-in-open-state: 10s</code>, <code>permitted-number-of-calls-in-half-open-state: 3</code>,
+      <code>register-health-indicator: true</code>.
+    </li>
+    <li><strong>Prueba obligatoria:</strong> apague <code>EF_Prac_Service_Dispositivos</code>, haga 5 peticiones seguidas a <code>/iot/filtrardispositivo/s/nombre</code>
+      y verifique en <code>http://localhost:8045/actuator/health</code> que el estado del Circuit Breaker cambió de <code>CLOSED</code> a <code>OPEN</code>.</li>
+  </ul>
+
+  <!-- SECCION C -->
+  <h3>C. Reglas del API Gateway (<code>EF_Prac_APIGateway</code>)</h3>
+  <p>
+    En el proyecto <strong>EF_Prac_APIGateway</strong> (puerto <strong>8085</strong>), agregue las dependencias faltantes en <code>pom.xml</code>
+    y configure en <code>application.yml</code> las siguientes 5 redirecciones:
+  </p>
+
+  <div class="gw-rule">
+    <strong>Método:</strong> <code>GET /api/device/</code><br/>
+    <strong>Redirección:</strong> <span class="svc-green">service-dispositivos-iot</span> [<code>GET /iot/dispositivo/</code>]
+  </div>
+  <div class="gw-rule">
+    <strong>Método:</strong> <code>POST /api/device</code><br/>
+    <strong>Redirección:</strong> <span class="svc-green">service-dispositivos-iot</span> [<code>POST /iot/dispositivo</code>]
+  </div>
+  <div class="gw-rule">
+    <strong>Método:</strong> <code>GET /api/device/{id}</code><br/>
+    <strong>Redirección:</strong> <span class="svc-green">service-dispositivos-iot</span> [<code>GET /iot/dispositivo/{id}</code>]
+  </div>
+  <div class="gw-rule">
+    <strong>Método:</strong> <code>GET /api/device_plus/orderby/{campo}</code><br/>
+    <strong>Redirección:</strong> <span class="svc-green">service-dispositivos-iot</span> [<code>GET /iot/dispositivo/ordenarpor/{campo}</code>]
+  </div>
+  <div class="gw-rule">
+    <strong>Método:</strong> <code>GET /api/device_plus/filter/{letra}/{campo}</code><br/>
+    <strong>Redirección:</strong> <span class="svc-green">service-alertas-iot</span> [<code>GET /iot/filtrardispositivo/{letra}/{campo}</code>]
+  </div>
+
+  <!-- SECCION D BONUS -->
+  <h3>D. Reto Opcional: Documentación Swagger / OpenAPI <span class="badge-bonus">BONUS CLASE 13</span></h3>
+  <div class="note-box">
+    Si terminas las secciones A, B y C y quieres practicar el último tema de la Clase 13 (diapositivas 30–36):
+    <ol style="margin:6px 0 0 18px;">
+      <li>Agrega <code>org.springdoc:springdoc-openapi-starter-webmvc-ui:3.0.3</code> en el <code>pom.xml</code> de <code>EF_Prac_Service_Dispositivos</code> y de <code>EF_Prac_APIGateway</code>.</li>
+      <li>Crea la clase <code>OpenApiConfig</code> en <code>EF_Prac_Service_Dispositivos</code> apuntando al servidor <code>/api</code>.</li>
+      <li>Agrega en el Gateway la ruta <code>/dispositivos-docs/v3/api-docs</code> con filtro <code>RewritePath=/dispositivos-docs/v3/api-docs,/v3/api-docs</code> y registra la URL bajo <code>springdoc.swagger-ui.urls</code>.</li>
+      <li>Abre <code>http://localhost:8085/swagger-ui/index.html</code> y verifica que aparezca la documentación interactiva.</li>
+    </ol>
+  </div>
+
+  <!-- ANEXO -->
+  <div class="anexo">
+    <h3>ANEXO — Referencias rápidas</h3>
+    <h4>1. Gson (conversión JSON ↔ ArrayList)</h4>
+    <pre>Gson gson = new Gson();
+Type listType = new TypeToken&lt;List&lt;Dispositivo&gt;&gt;() {}.getType();
+ArrayList&lt;Dispositivo&gt; lista = gson.fromJson(jsonString, listType);
+
+String jsonSalida = gson.toJson(lista);</pre>
+
+    <h4>2. Resilience4j CircuitBreaker en Controller (Clase 13, diapositiva 25)</h4>
+    <pre>CircuitBreaker breaker = circuitBreakerFactory.create("filtrarDispositivo");
+
+return breaker.run(() -> {
+    // Llamada normal al microservicio vía Feign y procesamiento
+    ...
+}, throwable -> {
+    // Respuesta de respaldo (fallback) cuando el microservicio falla
+    return "{\"mensaje\": \"Servicio de dispositivos no disponible, intente luego\"}";
+});</pre>
+  </div>
+</div>
+
+</body>
+</html>

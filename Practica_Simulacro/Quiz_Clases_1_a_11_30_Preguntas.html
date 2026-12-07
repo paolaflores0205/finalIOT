@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Interactivo Clases 1 a 11 — 1TEL05 (30 Preguntas Fácil–Medio–Difícil)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 16px 60px;
+    }
+    .container { max-width: 920px; margin: 0 auto; }
+    header {
+      background: linear-gradient(135deg, #065f46, #1e293b);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    header h1 { margin: 0 0 6px; font-size: 22px; }
+    header p { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .sticky-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(30, 41, 59, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .stats { display: flex; gap: 14px; font-size: 13.5px; font-weight: 600; flex-wrap: wrap; }
+    .stat-ok { color: var(--green); }
+    .stat-bad { color: var(--red); }
+    .stat-pending { color: var(--muted); }
+    .stat-grade { color: var(--accent); }
+    .progress-track {
+      width: 100%; height: 8px; background: #0f172a; border-radius: 99px; overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%; width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.3s ease;
+    }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center;
+    }
+    .chip {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 99px; font-size: 12.5px; font-weight: 600;
+      cursor: pointer; transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active { background: var(--accent); color: #0f172a; border-color: var(--accent); }
+    .btn {
+      background: #0284c7; color: #fff; border: none; padding: 7px 14px;
+      border-radius: 8px; font-size: 13px; font-weight: 600; cursor: pointer;
+    }
+    .btn:hover { background: #0369a1; }
+    .btn-outline { background: transparent; border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      padding: 20px 22px; margin-bottom: 16px; transition: border-color 0.2s;
+    }
+    .card.answered-ok { border-color: rgba(34, 197, 94, 0.55); }
+    .card.answered-bad { border-color: rgba(239, 68, 68, 0.55); }
+    .card-meta {
+      display: flex; justify-content: space-between; align-items: center;
+      flex-wrap: wrap; gap: 8px; margin-bottom: 10px; font-size: 12px;
+    }
+    .q-num { font-weight: 700; color: var(--accent); font-size: 13px; }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge { padding: 2px 8px; border-radius: 99px; font-weight: 700; font-size: 11px; }
+    .b-topic { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .b-facil { background: var(--green-bg); color: #86efac; border: 1px solid rgba(34, 197, 94, 0.35); }
+    .b-medio { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .b-dificil { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .q-text { font-size: 15.5px; font-weight: 600; margin: 0 0 12px; white-space: pre-line; }
+    pre.code-block {
+      background: #0b1220; border: 1px solid #334155; border-radius: 8px;
+      padding: 12px 14px; font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 13px; color: #e2e8f0; overflow-x: auto; margin: 0 0 14px; line-height: 1.45;
+    }
+    .options { display: flex; flex-direction: column; gap: 8px; }
+    .opt-btn {
+      display: flex; align-items: flex-start; gap: 10px; width: 100%; text-align: left;
+      background: var(--surface-2); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 11px 14px; font-size: 14px; cursor: pointer;
+      transition: all 0.15s; line-height: 1.45;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); background: #2f4059; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      min-width: 24px; height: 24px; border-radius: 6px; background: rgba(15, 23, 42, 0.65);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 12.5px; color: var(--accent); flex-shrink: 0;
+    }
+    .opt-btn.correct { background: var(--green-bg); border-color: var(--green); color: #dcfce7; }
+    .opt-btn.correct .opt-letter { background: var(--green); color: #052e16; }
+    .opt-btn.wrong { background: var(--red-bg); border-color: var(--red); color: #fee2e2; }
+    .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+    .feedback { margin-top: 12px; padding: 12px 14px; border-radius: 8px; font-size: 13.5px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--green-bg); border-left: 4px solid var(--green); color: #dcfce7; }
+    .feedback.bad { background: var(--red-bg); border-left: 4px solid var(--red); color: #fee2e2; }
+    .summary-card {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 2px solid var(--accent); border-radius: 12px; padding: 24px; margin-top: 24px; display: none;
+    }
+    .summary-card.show { display: block; }
+    .summary-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 12px; margin: 14px 0;
+    }
+    .summary-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+      padding: 12px; text-align: center;
+    }
+    .summary-box .big { font-size: 22px; font-weight: 800; color: var(--accent); }
+    .summary-box .lbl { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Test Interactivo — Clases 1 a 11 (Android, Sensores, Storage y Firebase)</h1>
+    <p>30 preguntas repartidas exactamente en <strong>10 Fácil · 10 Medio · 10 Difícil</strong> sobre todo el bloque Android + Firebase de 1TEL05. Marca una opción para recibir corrección y explicación al instante.</p>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="stats-row">
+      <div class="stats">
+        <span class="stat-ok" id="st-ok">Correctas: 0</span>
+        <span class="stat-bad" id="st-bad">Incorrectas: 0</span>
+        <span class="stat-pending" id="st-rem">Faltan: 30</span>
+        <span class="stat-grade" id="st-grade">Nota: 0.0 / 20</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="shuffleQuestions()">Mezclar</button>
+        <button class="btn" onclick="resetQuiz()">Reiniciar</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div class="controls">
+    <button class="chip active" onclick="setFilter('ALL', this)">Todas (30)</button>
+    <button class="chip" onclick="setFilter('Clases 1-3', this)">Clases 1–3: UI, Intents, Lifecycle</button>
+    <button class="chip" onclick="setFilter('Clases 4-5', this)">Clases 4–5: Hilos, Retrofit, RecyclerView, Sensores</button>
+    <button class="chip" onclick="setFilter('Clases 6-8', this)">Clases 6–8: Fragmentos, Storage, Notif., NoSQL</button>
+    <button class="chip" onclick="setFilter('Clases 9-11', this)">Clases 9–11: Firebase (Firestore, Auth, Storage)</button>
+    <button class="chip" onclick="setFilter('Fácil', this)">Fácil (10)</button>
+    <button class="chip" onclick="setFilter('Medio', this)">Medio (10)</button>
+    <button class="chip" onclick="setFilter('Difícil', this)">Difícil (10)</button>
+  </div>
+
+  <div id="quiz-root"></div>
+
+  <div class="summary-card" id="summary-card">
+    <h2 style="margin:0 0 8px;">Resultado Final del Test (Clases 1 a 11)</h2>
+    <p style="margin:0 0 12px; color:#cbd5e1;" id="summary-msg"></p>
+    <div class="summary-grid" id="summary-grid"></div>
+    <button class="btn" onclick="resetQuiz()">Volver a intentar</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  // ======================== FÁCIL (10) ========================
+  {
+    id: 1, topic: "Clases 1-3", diff: "Fácil",
+    q: "(Clase 2.1) ¿Cuál es la diferencia principal entre un Intent Explícito y un Intent Implícito en Android?",
+    options: [
+      "El Explícito indica exactamente qué Activity/componente abrir (ej. MainActivity2.class); el Implícito declara una acción general (ej. abrir cámara o enviar correo) para que Android elija una app capaz.",
+      "El Explícito solo sirve para Java y el Implícito solo para Kotlin.",
+      "El Implícito es obligatorio para cambiar entre dos Activities de tu propia app.",
+      "El Explícito no permite enviar datos con putExtra()."
+    ],
+    ans: 0,
+    exp: "Clase 2.1: Explicit Intent especifica la clase destino dentro de tu app; Implicit Intent especifica una acción (ACTION_SEND, ACTION_VIEW, etc.) que resuelve el sistema."
+  },
+  {
+    id: 2, topic: "Clases 1-3", diff: "Fácil",
+    q: "(Clase 3.1) ¿Qué ventaja principal ofrece View Binding frente al uso clásico de findViewById()?",
+    options: [
+      "Conecta automáticamente la app con MySQL sin necesidad de API.",
+      "Genera una clase por cada XML con referencias directas, seguras contra nulos (null-safe) y con tipo seguro (type-safe), eliminando llamadas repetitivas a findViewById().",
+      "Reemplaza el archivo AndroidManifest.xml por completo.",
+      "Reduce el tamaño de las imágenes PNG del proyecto."
+    ],
+    ans: 1,
+    exp: "Clase 3.1: ViewBinding genera una clase (ej. ActivityMainBinding) con cada vista que tenga id, garantizando null-safety y type-safety en tiempo de compilación."
+  },
+  {
+    id: 3, topic: "Clases 4-5", diff: "Fácil",
+    q: "(Clase 4.1) En Android, ¿por qué se dice que el hilo principal (UI Thread) debe completar su trabajo en <= 16 ms por cuadro?",
+    options: [
+      "Porque si tarda más de 16 ms se apaga el Wi-Fi del celular.",
+      "Para mantener una fluidez de ~60 cuadros por segundo (fps) y evitar que la interfaz se congele o dispare un error ANR (Application Not Responding).",
+      "Porque Java solo permite hilos de máximo 16 ms.",
+      "Porque Retrofit rechaza cualquier petición más rápida de 16 ms."
+    ],
+    ans: 1,
+    exp: "Clase 4.1: 1000 ms / 60 fps ≈ 16.6 ms. Bloquear el UI thread con tareas pesadas (red, BD) congela la pantalla y causa ANR."
+  },
+  {
+    id: 4, topic: "Clases 4-5", diff: "Fácil",
+    q: "(Clase 4.2) ¿Qué dos permisos se declaran en AndroidManifest.xml para conectarse a Internet y consultar si el dispositivo tiene red activa?",
+    options: [
+      "CAMERA y RECORD_AUDIO",
+      "INTERNET y ACCESS_NETWORK_STATE",
+      "READ_CONTACTS y SEND_SMS",
+      "ACCESS_FINE_LOCATION y BLUETOOTH"
+    ],
+    ans: 1,
+    exp: "Clase 4.2: android.permission.INTERNET habilita sockets/HTTP y android.permission.ACCESS_NETWORK_STATE permite usar ConnectivityManager para verificar conexión."
+  },
+  {
+    id: 5, topic: "Clases 4-5", diff: "Fácil",
+    q: "(Clase 5.2) ¿Cuáles son las 3 categorías oficiales de sensores que maneja Android Sensor Framework?",
+    options: [
+      "Sensores de movimiento (Motion), sensores ambientales (Environmental) y sensores de posición (Position).",
+      "Sensores internos, sensores externos y sensores en la nube.",
+      "Sensores analógicos, digitales y cuánticos.",
+      "Sensores de cámara, micrófono y pantalla táctil."
+    ],
+    ans: 0,
+    exp: "Clase 5.2: Android agrupa sus sensores en Motion (acelerómetro, giroscopio), Environmental (temperatura, luz, presión) y Position (magnetómetro, proximidad)."
+  },
+  {
+    id: 6, topic: "Clases 6-8", diff: "Fácil",
+    q: "(Clase 6.1) ¿Cuál es una característica fundamental de un Fragment en Android?",
+    options: [
+      "Puede ejecutarse completamente solo sin ninguna Activity anfitriona.",
+      "Representa una porción modular y reutilizable de UI con su propio ciclo de vida, pero siempre debe estar alojado dentro de una Activity (u otro Fragment).",
+      "Solo puede usarse para mostrar notificaciones push.",
+      "No puede tener su propio archivo XML de layout."
+    ],
+    ans: 1,
+    exp: "Clase 6.1: Un Fragment modulariza la interfaz y posee ciclo de vida propio, pero depende siempre de una Activity host."
+  },
+  {
+    id: 7, topic: "Clases 6-8", diff: "Fácil",
+    q: "(Clase 7) ¿Qué caracteriza al Internal Storage (almacenamiento interno específico de la app) en Android?",
+    options: [
+      "Cualquier otra app instalada puede leer y borrar esos archivos libremente.",
+      "Es privado para tu aplicación (no requiere permisos de almacenamiento) y sus archivos se eliminan automáticamente si el usuario desinstala la app.",
+      "Requiere obligatoriamente una tarjeta microSD física.",
+      "Solo permite guardar archivos MP4."
+    ],
+    ans: 1,
+    exp: "Clase 7: El Internal Storage es privado de la app, no necesita permisos en el Manifest y se limpia automáticamente al desinstalarla."
+  },
+  {
+    id: 8, topic: "Clases 6-8", diff: "Fácil",
+    q: "(Clase 8.2) En la analogía entre bases de datos relacionales (SQL) y una base de datos NoSQL documental como MongoDB o Firestore, ¿a qué equivale una 'Tabla' y a qué equivale una 'Fila'?",
+    options: [
+      "Tabla → Colección; Fila → Documento.",
+      "Tabla → Documento; Fila → Colección.",
+      "Tabla → Índice; Fila → Clave foránea.",
+      "Tabla → Bucket; Fila → Carpeta."
+    ],
+    ans: 0,
+    exp: "Clase 8.2 y 9.2: En bases documentales (MongoDB / Cloud Firestore), una Tabla corresponde a una Colección y una Fila a un Documento (JSON/BSON)."
+  },
+  {
+    id: 9, topic: "Clases 9-11", diff: "Fácil",
+    q: "(Clase 9.1) ¿Por qué se clasifica a Firebase como un modelo BaaS (Backend as a Service)?",
+    options: [
+      "Porque solo sirve para diseñar botones de interfaz en Android Studio.",
+      "Porque provee servicios de backend listos en la nube (base de datos, autenticación, almacenamiento de archivos, hosting) para que el desarrollador no tenga que programar ni administrar servidores propios desde cero.",
+      "Porque obliga a instalar un servidor Apache Tomcat dentro del celular.",
+      "Porque es un lenguaje de programación que reemplaza a Java."
+    ],
+    ans: 1,
+    exp: "Clase 9.1: Firebase (BaaS) ofrece infraestructura y servicios backend gestionados (Firestore, Auth, Storage, etc.) listos para consumir vía SDK."
+  },
+  {
+    id: 10, topic: "Clases 9-11", diff: "Fácil",
+    q: "(Clase 9.2 y 11) ¿Qué diferencia de uso existe entre Cloud Firestore y Firebase Cloud Storage?",
+    options: [
+      "Firestore guarda datos estructurados en colecciones/documentos (texto, números, mapas); Cloud Storage almacena archivos binarios pesados (fotos, PDFs, audio, video).",
+      "Cloud Storage guarda consultas SQL y Firestore solo guarda fotos.",
+      "Son exactamente el mismo servicio con dos nombres distintos.",
+      "Firestore solo funciona sin Internet y Cloud Storage solo en iOS."
+    ],
+    ans: 0,
+    exp: "Clases 9.2 y 11: Firestore es base de datos NoSQL de documentos; Firebase Storage es almacenamiento de objetos/archivos binarios (normalmente guardas el archivo en Storage y su URL en Firestore)."
+  },
+
+  // ======================== MEDIO (10) ========================
+  {
+    id: 11, topic: "Clases 1-3", diff: "Medio",
+    q: "(Clase 2.2) Cuando el usuario gira la pantalla del celular de vertical a horizontal (cambio de configuración), ¿qué secuencia de ciclo de vida ejecuta Android por defecto sobre la Activity?",
+    options: [
+      "Solo llama a onResume() sin destruir la Activity.",
+      "Destruye la Activity actual (onPause → onStop → onDestroy) y crea una nueva instancia (onCreate → onStart → onResume) para cargar los recursos de la nueva orientación.",
+      "Cierra la aplicación por completo y la borra de memoria.",
+      "Solo llama a onRestart()."
+    ],
+    ans: 1,
+    exp: "Clase 2.2: Un cambio de configuración (rotación, cambio de idioma) recrea la Activity desde cero; por eso el estado temporal se pierde si no se guarda (ej. ViewModel o onSaveInstanceState)."
+  },
+  {
+    id: 12, topic: "Clases 1-3", diff: "Medio",
+    q: "(Clase 2.2) Para lanzar una Activity B desde una Activity A y recibir un resultado de vuelta cuando B termina, ¿qué mecanismo moderno enseña el profesor en reemplazo del deprecado startActivityForResult()?",
+    options: [
+      "ActivityResultLauncher junto con registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), ...).",
+      "Un bucle while(true) esperando una variable global.",
+      "finishAffinity() con un Intent implícito.",
+      "SharedPreferences.edit().commit() en el hilo principal."
+    ],
+    ans: 0,
+    exp: "Clase 2.2: Se registra un ActivityResultLauncher en A; en B se usa setResult(RESULT_OK, intent) y finish(), y el callback en A captura el resultado."
+  },
+  {
+    id: 13, topic: "Clases 1-3", diff: "Medio",
+    q: "(Clase 2.3) ¿Cuál es la diferencia entre un menú de App Bar (Options Menu) y un Context Menu en Android?",
+    options: [
+      "El App Bar se infla con onCreateOptionsMenu() en la barra superior de la Activity; el Context Menu se registra sobre una vista específica (registerForContextMenu) y aparece al hacer clic prolongado (long-press).",
+      "El Context Menu solo funciona en tablets y el App Bar solo en celulares.",
+      "El App Bar no puede tener íconos Material y el Context Menu sí.",
+      "Ambos se configuran únicamente en build.gradle."
+    ],
+    ans: 0,
+    exp: "Clase 2.3: Options Menu vive en la App Bar (acciones globales de la pantalla); Context Menu se asocia a un View concreto mediante long-press (acciones sobre ese elemento)."
+  },
+  {
+    id: 14, topic: "Clases 4-5", diff: "Medio",
+    q: "(Clase 4.1) ¿Cuándo debes elegir WorkManager (Persistent work) en lugar de un ExecutorService / Thread Pool (Asynchronous work)?",
+    options: [
+      "Cuando la tarea debe ejecutarse solo mientras la pantalla está encendida por 1 segundo.",
+      "Cuando la tarea debe garantizar su ejecución incluso si el usuario cierra la app o reinicia el dispositivo (por ejemplo, sincronizar datos cuando vuelva el Wi-Fi).",
+      "Cuando quieres cambiar el texto de un TextView directamente.",
+      "WorkManager solo sirve para dibujar animaciones 3D."
+    ],
+    ans: 1,
+    exp: "Clase 4.1: Asynchronous work (Thread/ExecutorService) vive mientras el proceso esté activo; Persistent work (WorkManager) sobrevive cierres de app y reinicios del sistema."
+  },
+  {
+    id: 15, topic: "Clases 4-5", diff: "Medio",
+    q: "(Clase 4.2) Al consumir un servicio web REST con Retrofit 2 desde una Activity en Android, ¿por qué se utiliza call.enqueue(new Callback<T>() {...}) en lugar de call.execute()?",
+    options: [
+      "Porque execute() es síncrono y lanzaría NetworkOnMainThreadException si se llama desde el UI Thread, mientras que enqueue() ejecuta la petición HTTP en segundo plano y entrega la respuesta en onResponse/onFailure.",
+      "Porque execute() solo soporta peticiones DELETE.",
+      "Porque enqueue() no necesita el permiso INTERNET en el Manifest.",
+      "Porque execute() no convierte el JSON con Gson."
+    ],
+    ans: 0,
+    exp: "Clase 4.2: Retrofit.enqueue() corre la llamada de red de forma asíncrona en un hilo de fondo y devuelve el callback en el hilo principal para actualizar la UI."
+  },
+  {
+    id: 16, topic: "Clases 4-5", diff: "Medio",
+    q: "(Clase 4.3) Para soportar internacionalización (inglés y español) en una app Android sin hardcodear textos en Java, ¿qué archivos de recursos se deben crear?",
+    options: [
+      "Un solo archivo MainActivity_es.java y otro MainActivity_en.java.",
+      "res/values/strings.xml (idioma por defecto) y res/values-es/strings.xml (o values-en/strings.xml) manteniendo exactamente los mismos atributos name en cada <string>.",
+      "Un archivo pom.xml por idioma.",
+      "Un archivo google-services.json por cada país."
+    ],
+    ans: 1,
+    exp: "Clase 4.3: Android selecciona automáticamente el strings.xml correspondiente al Locale del dispositivo siempre que los nombres (name) de las cadenas coincidan."
+  },
+  {
+    id: 17, topic: "Clases 6-8", diff: "Medio",
+    q: "(Clase 6.2) En Android Jetpack Navigation Component, ¿cuál es el rol de cada una de sus 3 piezas principales?",
+    options: [
+      "Navigation Graph (XML con destinos y acciones), NavHostFragment (contenedor vacío en el layout donde se intercambian los fragmentos) y NavController (objeto Java/Kotlin que ejecuta el cambio de destino).",
+      "NavGraph compila el APK, NavHost abre MySQL y NavController envía notificaciones.",
+      "Las tres piezas son solo sinónimos de Intent.",
+      "NavHostFragment reemplaza a RecyclerView."
+    ],
+    ans: 0,
+    exp: "Clase 6.2: Navigation Component coordina la navegación entre fragmentos usando NavGraph (mapa), NavHostFragment (contenedor visual) y NavController (controlador de navegación)."
+  },
+  {
+    id: 18, topic: "Clases 6-8", diff: "Medio",
+    q: "(Clase 7 Extra — Room) ¿Cuáles son los 3 componentes obligatorios para implementar persistencia local con Room (sobre SQLite)?",
+    options: [
+      "Activity, Service y BroadcastReceiver.",
+      "@Entity (tablas), @Dao (interfaces con consultas @Query/@Insert/@Delete) y @Database (clase abstracta que hereda de RoomDatabase).",
+      "Retrofit, Gson y OkHttp.",
+      "NavGraph, ViewHolder y Adapter."
+    ],
+    ans: 1,
+    exp: "Clase 7 Extra: Room abstrae SQLite mediante tres pilares: Entity (estructura de tabla), DAO (operaciones CRUD verificadas en compilación) y Database (punto de acceso principal)."
+  },
+  {
+    id: 19, topic: "Clases 6-8", diff: "Medio",
+    q: "(Clase 8.1) ¿Qué dos requisitos obligatorios introdujo Android para mostrar notificaciones en dispositivos modernos (Android 8+ y Android 13+)?",
+    options: [
+      "Crear un NotificationChannel (desde Android 8 / API 26) y solicitar en tiempo de ejecución el permiso POST_NOTIFICATIONS (desde Android 13 / API 33).",
+      "Tener la app publicada en Google Play y usar Firebase Storage.",
+      "Activar el GPS y el acelerómetro antes de notificar.",
+      "Ninguno; cualquier app puede mostrar notificaciones sin canal ni permiso."
+    ],
+    ans: 0,
+    exp: "Clase 8.1: Sin NotificationChannel (API 26+) la notificación no aparece; en Android 13+ (API 33+) además debes declarar y pedir en runtime android.permission.POST_NOTIFICATIONS."
+  },
+  {
+    id: 20, topic: "Clases 9-11", diff: "Medio",
+    q: "(Clase 9.2) En Cloud Firestore, ¿cuál es la diferencia entre leer una colección con .get() versus usar .addSnapshotListener()?",
+    options: [
+      ".get() realiza una única lectura puntual; .addSnapshotListener() mantiene una suscripción en tiempo real que se dispara automáticamente cada vez que cambia algún documento en la nube.",
+      ".get() solo funciona en modo offline y .addSnapshotListener() solo borra documentos.",
+      ".addSnapshotListener() únicamente sirve para subir imágenes.",
+      "No hay diferencia; ambos leen una sola vez."
+    ],
+    ans: 0,
+    exp: "Clase 9.2: .get() trae una foto instantánea una sola vez; .addSnapshotListener() escucha cambios en vivo (ideal para dashboards IoT o chats en tiempo real)."
+  },
+
+  // ======================== DIFÍCIL (10) ========================
+  {
+    id: 21, topic: "Clases 1-3", diff: "Difícil",
+    q: "(Clase 3.1) Un estudiante habilita ViewBinding en su Activity y escribe el código de abajo. Al presionar el botón, el clic NUNCA se ejecuta aunque no lanza NullPointerException. ¿Cuál es el bug exacto?",
+    code: `@Override
+protected void onCreate(Bundle savedInstanceState) {
+    super.onCreate(savedInstanceState);
+    binding = ActivityMainBinding.inflate(getLayoutInflater());
+    setContentView(R.layout.activity_main);
+
+    binding.btnGuardar.setOnClickListener(v -> guardar());
+}`,
+    options: [
+      "Falta poner 'binding = null;' antes de setOnClickListener.",
+      "Pasó R.layout.activity_main a setContentView() en vez de binding.getRoot(): infló DOS jerarquías de vistas distintas, así que el listener quedó pegado a un botón que NO está en pantalla.",
+      "getLayoutInflater() no se puede usar dentro de onCreate().",
+      "Los lambdas no funcionan con ViewBinding en Java 17."
+    ],
+    ans: 1,
+    exp: "Clase 3.1: Error clásico de examen. Al llamar setContentView(R.layout.activity_main), Android infla una segunda vista distinta a 'binding'. Debe usarse siempre setContentView(binding.getRoot())."
+  },
+  {
+    id: 22, topic: "Clases 4-5", diff: "Difícil",
+    q: "(Clase 5.1) En un RecyclerView con 500 elementos en pantalla, ¿por qué es tan eficiente comparado con meter 500 vistas en un LinearLayout dentro de un ScrollView, y qué papel cumple el ViewHolder?",
+    options: [
+      "Porque RecyclerView guarda todos los 500 elementos en Firebase automáticamente.",
+      "Porque solo infla las pocas filas visibles en pantalla (+ un pequeño buffer) en onCreateViewHolder() y recicla esos mismos ViewHolder reescribiendo sus datos en onBindViewHolder() al hacer scroll.",
+      "Porque onCreateViewHolder() se ejecuta 500 veces al inicio para acelerar el scroll.",
+      "Porque RecyclerView ejecuta el dibujo en el servidor web."
+    ],
+    ans: 1,
+    exp: "Clase 5.1: El patrón ViewHolder evita inflar layouts y buscar vistas repetidamente durante el scroll: solo crea los necesarios para la pantalla y recicla sus contenedores actualizando los datos en onBindViewHolder()."
+  },
+  {
+    id: 23, topic: "Clases 4-5", diff: "Difícil",
+    q: "(Clase 5.2) Implementas SensorEventListener para leer el acelerómetro en una Activity. ¿En qué métodos del ciclo de vida debes llamar a sensorManager.registerListener(...) y sensorManager.unregisterListener(...), y por qué?",
+    options: [
+      "registerListener() en onCreate() y nunca llamar a unregisterListener() para no perder lecturas.",
+      "registerListener() en onResume() y unregisterListener() en onPause(), para evitar que el sensor siga activo en segundo plano drenando la batería cuando el usuario sale de la pantalla.",
+      "Ambos en onDestroy().",
+      "registerListener() en onStop() y unregisterListener() en onStart()."
+    ],
+    ans: 1,
+    exp: "Clase 5.2: Buena práctica oficial de Android Sensor Framework: registrar en onResume() y desregistrar en onPause() para ahorrar batería cuando la Activity deja de estar en primer plano."
+  },
+  {
+    id: 24, topic: "Clases 4-5", diff: "Difícil",
+    q: "(Clase 4.1) Dentro de un hilo de fondo creado con ExecutorService, un alumno intenta actualizar un TextView directamente haciendo binding.tvEstado.setText(\"Listo\"). ¿Qué ocurre y cómo se corrige?",
+    options: [
+      "Funciona sin problema porque ExecutorService corre en el hilo principal.",
+      "Lanza CalledFromWrongThreadException (solo el UI Thread puede modificar vistas). Se corrige usando runOnUiThread(() -> ...) o un Handler/LiveData/ViewModel.",
+      "Borra el texto del TextView silenciosamente.",
+      "Compila solo si agregas el permiso INTERNET."
+    ],
+    ans: 1,
+    exp: "Clase 4.1: Android es single-threaded para la UI; solo el Main/UI Thread puede tocar Views. Desde un hilo de fondo debes volver al hilo principal (runOnUiThread / post / LiveData)."
+  },
+  {
+    id: 25, topic: "Clases 6-8", diff: "Difícil",
+    q: "(Clase 6.1) En un Fragment que usa ViewBinding, ¿por qué la documentación oficial recomienda limpiar 'binding = null;' dentro de onDestroyView()?",
+    options: [
+      "Porque el objeto Fragment puede sobrevivir más tiempo que su vista (por ejemplo, al estar en el Back Stack); mantener la referencia al binding en memoria causaría una fuga de memoria (memory leak).",
+      "Porque si no se pone null, Android no permite navegar a otro Fragment.",
+      "Porque onDestroyView() se ejecuta antes que onCreateView().",
+      "Para borrar los datos de la base de datos Room."
+    ],
+    ans: 0,
+    exp: "Clase 6.1: Un Fragment tiene un ciclo de vida de vista separado (onCreateView ↔ onDestroyView). Al pasar al back stack su vista se destruye pero el Fragment sigue vivo, por lo que retener el binding filtra memoria."
+  },
+  {
+    id: 26, topic: "Clases 6-8", diff: "Difícil",
+    q: "(Clase 7) En la Clase 7 el profesor serializa un arreglo de objetos Job[] a JSON con Gson y lo guarda en Internal Storage con openFileOutput(\"listaTrabajos\", Context.MODE_PRIVATE). ¿Qué significa Context.MODE_PRIVATE y qué ocurre si vuelves a guardar con el mismo nombre?",
+    options: [
+      "Hace el archivo privado para la app y sobrescribe el contenido anterior del archivo (a diferencia de MODE_APPEND que agregaría al final).",
+      "Encripta el archivo con SHA-256 automáticamente.",
+      "Crea un archivo nuevo con un número consecutivo cada vez sin tocar el anterior.",
+      "Lo sube automáticamente a Google Drive."
+    ],
+    ans: 0,
+    exp: "Clase 7: MODE_PRIVATE restringe el acceso únicamente a tu app y reemplaza el archivo existente si ya existía con ese nombre."
+  },
+  {
+    id: 27, topic: "Clases 6-8", diff: "Difícil",
+    q: "(Clase 8.2) En una plataforma IoT necesitas almacenar: (1) sesiones temporales ultra-rápidas por token, (2) documentos JSON flexibles con metadatos distintos por sensor y (3) relaciones complejas entre usuarios, dispositivos y permisos en red. ¿Qué tipos de bases NoSQL corresponden respectivamente?",
+    options: [
+      "(1) Grafos, (2) Relacional, (3) Clave-Valor.",
+      "(1) Clave-Valor (ej. Redis), (2) Documental (ej. MongoDB/Firestore), (3) Grafos (ej. Neo4j).",
+      "(1) Documental, (2) Columnar, (3) Clave-Valor.",
+      "Todos se resuelven únicamente con archivos CSV locales."
+    ],
+    ans: 1,
+    exp: "Clase 8.2: Las 4 familias NoSQL son Clave-Valor (caché/sesiones rápidas), Documental (JSON flexible), Columnar (analítica masiva) y Grafos (relaciones complejas)."
+  },
+  {
+    id: 28, topic: "Clases 9-11", diff: "Difícil",
+    q: "(Clase 9.2) Analiza este fragmento de Firestore. Al ejecutarlo, lista.size() imprime SIEMPRE 0 aunque en Firebase existen 20 documentos. ¿Por qué?",
+    code: `List<Sensor> lista = new ArrayList<>();
+db.collection("sensores").get()
+  .addOnSuccessListener(query -> {
+      for (QueryDocumentSnapshot doc : query) {
+          lista.add(doc.toObject(Sensor.class));
+      }
+  });
+Log.d("MSG", "Total: " + lista.size());`,
+    options: [
+      "Porque .toObject(Sensor.class) no funciona en colecciones con más de 10 documentos.",
+      "Porque .get() es ASÍNCRONO: Log.d(...) se ejecuta inmediatamente antes de que llegue la respuesta de Firestore y se dispare addOnSuccessListener.",
+      "Porque falta llamar a db.commit() después del for.",
+      "Porque ArrayList no acepta objetos provenientes de Firestore."
+    ],
+    ans: 1,
+    exp: "Clase 9.2: Todas las llamadas de red de Firebase son asíncronas. Cualquier lógica que dependa de los datos (actualizar RecyclerView, imprimir tamaño) debe ejecutarse DENTRO de addOnSuccessListener."
+  },
+  {
+    id: 29, topic: "Clases 9-11", diff: "Difícil",
+    q: "(Clase 10) En Firebase Authentication, después de iniciar sesión con éxito (ej. vía AuthUI o signInWithEmailAndPassword), ¿cómo verificas en el onStart() o onCreate() de tu app si ya existe una sesión activa y qué propiedad única identifica al usuario para guardar sus propios documentos en Firestore?",
+    options: [
+      "FirebaseAuth.getInstance().getCurrentUser() (si != null hay sesión) y su identificador único es user.getUid().",
+      "FirebaseFirestore.getInstance().getPassword() y su identificador es user.getPhoneNumber().",
+      "Retrofit.getCurrentUser() y su identificador es el puerto 8080.",
+      "SharedPreferences.getUser() y su identificador es el correo en minúsculas."
+    ],
+    ans: 0,
+    exp: "Clase 10: FirebaseAuth.getInstance().getCurrentUser() devuelve el FirebaseUser autenticado (o null si no hay sesión) y getUid() entrega su UID inmutable y único."
+  },
+  {
+    id: 30, topic: "Clases 9-11", diff: "Difícil",
+    q: "(Clase 11) Al subir una foto de un dispositivo IoT con Firebase Storage usando ref.putFile(uri), quieres mostrar el porcentaje de subida y luego guardar la URL pública en Firestore. ¿Cuál es el flujo correcto?",
+    options: [
+      "Llamar a ref.getDownloadUrl() ANTES de ref.putFile(uri).",
+      "Encadenar .addOnProgressListener(...) sobre el UploadTask para calcular (100.0 * bytesTransferred / totalByteCount), y dentro de .addOnSuccessListener(...) llamar a ref.getDownloadUrl().addOnSuccessListener(url -> guardarEnFirestore(url)).",
+      "Guardar el objeto Uri local (content://...) directamente en Firestore para que otros usuarios abran el archivo.",
+      "Convertir la imagen a SQL y subirla con Room."
+    ],
+    ans: 1,
+    exp: "Clase 11: putFile() retorna un UploadTask: OnProgressListener reporta el avance en vivo, y solo tras completarse (OnSuccessListener) se solicita getDownloadUrl() para persistir el enlace HTTPS en Firestore."
+  }
+];
+
+let order = QUESTIONS.map((_, i) => i);
+let answers = {};
+let currentFilter = 'ALL';
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function getFilteredIndices() {
+  return order.filter(idx => {
+    const q = QUESTIONS[idx];
+    if (currentFilter === 'ALL') return true;
+    if (['Fácil', 'Medio', 'Difícil'].includes(currentFilter)) return q.diff === currentFilter;
+    return q.topic === currentFilter;
+  });
+}
+
+function diffBadgeClass(d) {
+  if (d === 'Fácil') return 'b-facil';
+  if (d === 'Medio') return 'b-medio';
+  return 'b-dificil';
+}
+
+function renderQuiz() {
+  const root = document.getElementById('quiz-root');
+  root.innerHTML = '';
+  const visible = getFilteredIndices();
+
+  visible.forEach((idx, displayNum) => {
+    const q = QUESTIONS[idx];
+    const chosen = answers[q.id];
+    const isAnswered = chosen !== undefined;
+    const isCorrect = chosen === q.ans;
+
+    const card = document.createElement('div');
+    card.className = 'card' + (isAnswered ? (isCorrect ? ' answered-ok' : ' answered-bad') : '');
+
+    let codeHtml = q.code ? `<pre class="code-block">${escapeHtml(q.code)}</pre>` : '';
+    const letters = ['A', 'B', 'C', 'D'];
+
+    const optsHtml = q.options.map((opt, oi) => {
+      let cls = 'opt-btn';
+      if (isAnswered) {
+        if (oi === q.ans) cls += ' correct';
+        else if (oi === chosen) cls += ' wrong';
+      }
+      return `
+        <button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="choose(${q.id}, ${oi})">
+          <span class="opt-letter">${letters[oi]}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>
+      `;
+    }).join('');
+
+    const fbClass = isAnswered ? (isCorrect ? 'feedback show ok' : 'feedback show bad') : 'feedback';
+    const fbTitle = isCorrect ? '¡Correcto!' : `Incorrecto — La respuesta correcta es la ${letters[q.ans]}.`;
+
+    card.innerHTML = `
+      <div class="card-meta">
+        <span class="q-num">Pregunta ${displayNum + 1} de ${visible.length}</span>
+        <div class="badges">
+          <span class="badge b-topic">${q.topic}</span>
+          <span class="badge ${diffBadgeClass(q.diff)}">${q.diff}</span>
+        </div>
+      </div>
+      <p class="q-text">${escapeHtml(q.q)}</p>
+      ${codeHtml}
+      <div class="options">${optsHtml}</div>
+      <div class="${fbClass}">
+        <strong>${fbTitle}</strong><br/>${escapeHtml(q.exp)}
+      </div>
+    `;
+    root.appendChild(card);
+  });
+
+  updateStats();
+}
+
+function choose(qid, optIndex) {
+  if (answers[qid] !== undefined) return;
+  answers[qid] = optIndex;
+  renderQuiz();
+}
+
+function updateStats() {
+  const total = QUESTIONS.length;
+  let ok = 0, bad = 0;
+  QUESTIONS.forEach(q => {
+    if (answers[q.id] !== undefined) {
+      if (answers[q.id] === q.ans) ok++;
+      else bad++;
+    }
+  });
+  const done = ok + bad;
+  const grade = ((ok / total) * 20).toFixed(1);
+
+  document.getElementById('st-ok').textContent = `Correctas: ${ok}`;
+  document.getElementById('st-bad').textContent = `Incorrectas: ${bad}`;
+  document.getElementById('st-rem').textContent = `Faltan: ${total - done}`;
+  document.getElementById('st-grade').textContent = `Nota: ${grade} / 20`;
+  document.getElementById('progress-fill').style.width = `${(done / total) * 100}%`;
+
+  const sumCard = document.getElementById('summary-card');
+  if (done === total) {
+    sumCard.classList.add('show');
+    const pct = Math.round((ok / total) * 100);
+    let msg = pct >= 85 ? '¡Excelente dominio de todo el bloque Android + Firebase!'
+            : pct >= 65 ? '¡Buen nivel! Repasa las preguntas que fallaste (sobre todo las difíciles).'
+            : 'Buen diagnóstico. Revisa las explicaciones de cada fallo y vuelve a intentarlo.';
+    document.getElementById('summary-msg').textContent = msg;
+
+    const byDiff = ['Fácil', 'Medio', 'Difícil'].map(d => {
+      const qs = QUESTIONS.filter(q => q.diff === d);
+      const dOk = qs.filter(q => answers[q.id] === q.ans).length;
+      return `<div class="summary-box"><div class="big">${dOk}/${qs.length}</div><div class="lbl">Nivel ${d}</div></div>`;
+    }).join('');
+
+    document.getElementById('summary-grid').innerHTML = `
+      <div class="summary-box"><div class="big">${grade} / 20</div><div class="lbl">Nota Vigesimal (${pct}%)</div></div>
+      ${byDiff}
+    `;
+  } else {
+    sumCard.classList.remove('show');
+  }
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuiz();
+}
+
+function shuffleQuestions() {
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  renderQuiz();
+}
+
+function resetQuiz() {
+  answers = {};
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>

@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Interactivo Final — 1TEL05 (30 Preguntas Medio–Difícil)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --surface: #1e293b;
+      --surface-2: #273549;
+      --border: #334155;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --green-bg: rgba(34, 197, 94, 0.14);
+      --red: #ef4444;
+      --red-bg: rgba(239, 68, 68, 0.14);
+      --amber: #f59e0b;
+      --amber-bg: rgba(245, 158, 11, 0.14);
+      --purple: #a78bfa;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 20px 16px 60px;
+    }
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    header {
+      background: linear-gradient(135deg, #0f4c81, #1e293b);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px 26px;
+      margin-bottom: 18px;
+    }
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 22px;
+      letter-spacing: 0.2px;
+    }
+    header p {
+      margin: 0;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+    .sticky-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 20;
+      background: rgba(30, 41, 59, 0.96);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    }
+    .stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .stats {
+      display: flex;
+      gap: 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      flex-wrap: wrap;
+    }
+    .stat-ok { color: var(--green); }
+    .stat-bad { color: var(--red); }
+    .stat-pending { color: var(--muted); }
+    .stat-grade { color: var(--accent); }
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #0f172a;
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #38bdf8, #22c55e);
+      transition: width 0.3s ease;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+    .chip {
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+    .chip:hover { border-color: var(--accent); }
+    .chip.active {
+      background: var(--accent);
+      color: #0f172a;
+      border-color: var(--accent);
+    }
+    .btn {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn:hover { background: #0369a1; }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); background: transparent; }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px 22px;
+      margin-bottom: 16px;
+      transition: border-color 0.2s;
+    }
+    .card.answered-ok { border-color: rgba(34, 197, 94, 0.55); }
+    .card.answered-bad { border-color: rgba(239, 68, 68, 0.55); }
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 12px;
+    }
+    .q-num {
+      font-weight: 700;
+      color: var(--accent);
+      font-size: 13px;
+    }
+    .badges { display: flex; gap: 6px; flex-wrap: wrap; }
+    .badge {
+      padding: 2px 8px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 11px;
+    }
+    .b-topic { background: rgba(56, 189, 248, 0.15); color: #7dd3fc; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .b-medio { background: var(--amber-bg); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.35); }
+    .b-dificil { background: var(--red-bg); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.35); }
+    .q-text {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin: 0 0 12px;
+      white-space: pre-line;
+    }
+    pre.code-block {
+      background: #0b1220;
+      border: 1px solid #334155;
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-family: Consolas, "Cascadia Code", monospace;
+      font-size: 13px;
+      color: #e2e8f0;
+      overflow-x: auto;
+      margin: 0 0 14px;
+      line-height: 1.45;
+    }
+    code {
+      font-family: Consolas, "Cascadia Code", monospace;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-size: 13.5px;
+      color: #7dd3fc;
+    }
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .opt-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.15s;
+      line-height: 1.45;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: #2f4059;
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-letter {
+      min-width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: rgba(15, 23, 42, 0.65);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+    .opt-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green);
+      color: #dcfce7;
+    }
+    .opt-btn.correct .opt-letter { background: var(--green); color: #052e16; }
+    .opt-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red);
+      color: #fee2e2;
+    }
+    .opt-btn.wrong .opt-letter { background: var(--red); color: #fff; }
+    .feedback {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      display: none;
+    }
+    .feedback.show { display: block; }
+    .feedback.ok {
+      background: var(--green-bg);
+      border-left: 4px solid var(--green);
+      color: #dcfce7;
+    }
+    .feedback.bad {
+      background: var(--red-bg);
+      border-left: 4px solid var(--red);
+      color: #fee2e2;
+    }
+    .summary-card {
+      background: linear-gradient(135deg, #1e293b, #0f172a);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 24px;
+      margin-top: 24px;
+      display: none;
+    }
+    .summary-card.show { display: block; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin: 14px 0;
+    }
+    .summary-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      text-align: center;
+    }
+    .summary-box .big { font-size: 24px; font-weight: 800; color: var(--accent); }
+    .summary-box .lbl { font-size: 12px; color: var(--muted); }
+  </style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <h1>Test Interactivo — Examen Final 1TEL05 (Microservicios IoT)</h1>
+    <p>30 preguntas de nivel <strong>Medio a Difícil</strong> basadas en las Clases 12, 13 y 14 (REST, JPA, Eureka, OpenFeign, Gson, Spring Cloud Gateway, Resilience4j, Swagger/OpenAPI y Docker). Marca una opción para ver el resultado y la explicación al instante.</p>
+  </header>
+
+  <div class="sticky-bar">
+    <div class="stats-row">
+      <div class="stats">
+        <span class="stat-ok" id="st-ok">Correctas: 0</span>
+        <span class="stat-bad" id="st-bad">Incorrectas: 0</span>
+        <span class="stat-pending" id="st-rem">Faltan: 30</span>
+        <span class="stat-grade" id="st-grade">Nota estimada: 0.0 / 20</span>
+      </div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-outline" onclick="shuffleQuestions()">Mezclar</button>
+        <button class="btn" onclick="resetQuiz()">Reiniciar</button>
+      </div>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+  </div>
+
+  <div class="controls" id="filter-bar">
+    <button class="chip active" onclick="setFilter('ALL', this)">Todos (30)</button>
+    <button class="chip" onclick="setFilter('Clase 12', this)">Clase 12: REST, Eureka y Feign</button>
+    <button class="chip" onclick="setFilter('Clase 13', this)">Clase 13: Gateway, Resilience4j y Swagger</button>
+    <button class="chip" onclick="setFilter('Clase 14', this)">Clase 14: Docker y Despliegue</button>
+    <button class="chip" onclick="setFilter('Difícil', this)">Solo Difíciles</button>
+  </div>
+
+  <div id="quiz-root"></div>
+
+  <div class="summary-card" id="summary-card">
+    <h2 style="margin:0 0 8px;">Resultado Final del Test</h2>
+    <p style="margin:0 0 12px; color:#cbd5e1;" id="summary-msg"></p>
+    <div class="summary-grid" id="summary-grid"></div>
+    <button class="btn" onclick="resetQuiz()">Volver a intentar</button>
+  </div>
+</div>
+
+<script>
+const QUESTIONS = [
+  // === CLASE 12: REST, JPA, EUREKA, FEIGN (10 preguntas) ===
+  {
+    id: 1, topic: "Clase 12", diff: "Medio",
+    q: "Según la Clase 12, ¿qué diferencia formal existe entre un servicio web RESTful y un servicio web simplemente REST?",
+    options: [
+      "Un servicio RESTful usa obligatoriamente SOAP/XML, mientras que REST usa JSON.",
+      "Un servicio RESTful cumple las 5 restricciones obligatorias (Client-Server, Stateless, Cacheable, Uniform Interface, Layered System) y usa semánticamente los verbos HTTP; Code-on-demand es opcional.",
+      "Un servicio RESTful requiere siempre autenticación JWT y un Eureka Server.",
+      "No existe ninguna diferencia; ambos términos significan que expone endpoints por GET y POST."
+    ],
+    ans: 1,
+    exp: "Clase 12 (slides 9–10): REST define 6 restricciones, donde solo Code-on-demand es opcional. Cumplir las 5 primeras + usar los verbos HTTP de forma semántica (RFC 2616) define un servicio RESTful."
+  },
+  {
+    id: 2, topic: "Clase 12", diff: "Medio",
+    q: "En un Eureka Server, ¿qué ocurre si olvidas poner register-with-eureka: false y fetch-registry: false en application.yml?",
+    options: [
+      "El servidor no arranca en el puerto 8761 porque el puerto queda bloqueado.",
+      "Eureka Server intenta registrarse a sí mismo como cliente y descargar el registro desde otro servidor, generando errores periódicos en consola al arrancar solo.",
+      "Los microservicios clientes no podrán usar OpenFeign nunca.",
+      "Spring Boot cambia automáticamente el puerto de 8761 a 8080."
+    ],
+    ans: 1,
+    exp: "Clase 12 (slide 22): Un Eureka Server standalone no debe comportarse como cliente de sí mismo; sin esas dos propiedades en false, intenta registrarse y hacer fetch del registry continuamente."
+  },
+  {
+    id: 3, topic: "Clase 12", diff: "Medio",
+    q: "Tienes este método en EmployeeController. ¿Por qué Spring Boot lanzará error o no resolverá el campo al llamar a GET /rh/empleado/ordenarpor/jobtitle?",
+    code: `@GetMapping("/ordenarpor/{ordercolum}")
+public List<Employee> lista(@PathVariable("ordercolum") String col) {
+    if (col.equalsIgnoreCase("jobtitle")) {
+        col = "job_title";
+    }
+    return employeeRepository.findAll(Sort.by(Sort.Direction.ASC, col));
+}`,
+    options: [
+      "Porque Sort.by() no acepta nombres de columnas de MySQL sino nombres de atributos Java de la entidad (en este caso 'jobID.jobTitle').",
+      "Porque @GetMapping no puede recibir @PathVariable de tipo String.",
+      "Porque JpaRepository no tiene un método findAll(Sort).",
+      "Porque Sort.Direction.ASC está deprecado en Spring Boot 4."
+    ],
+    ans: 0,
+    exp: "JPA trabaja sobre los atributos de las clases @Entity, no sobre columnas SQL. Como jobTitle pertenece a la relación @ManyToOne Job jobID, debe usarse 'jobID.jobTitle'."
+  },
+  {
+    id: 4, topic: "Clase 12", diff: "Medio",
+    q: "¿Qué anotación de Spring se usa para mapear un JSON enviado en el cuerpo de una petición POST a un objeto Java, frente a un dato que viene dentro de la URL como /empleado/{id}?",
+    options: [
+      "@PathVariable para el JSON del POST y @RequestBody para el {id} de la URL.",
+      "@RequestParam para el JSON del POST y @RequestMapping para el {id}.",
+      "@RequestBody para el JSON del POST y @PathVariable para el {id} de la URL.",
+      "@RestController para ambos casos."
+    ],
+    ans: 2,
+    exp: "@RequestBody deserializa el cuerpo JSON de la petición (POST/PUT), mientras que @PathVariable extrae variables incrustadas en la ruta ({id})."
+  },
+  {
+    id: 5, topic: "Clase 12", diff: "Difícil",
+    q: "Creaste correctamente tu interfaz @FeignClient(name = \"service-employee-hr\") y agregaste la dependencia spring-cloud-starter-openfeign, pero al arrancar Spring Boot falla con: 'Field client required a bean of type ServiceBuscarClient that could not be found'. ¿Cuál es la causa más probable?",
+    options: [
+      "Faltó agregar @EnableEurekaServer en la clase principal del cliente.",
+      "Faltó agregar @EnableFeignClients en la clase principal (*Application.java) del microservicio consumidor.",
+      "Faltó poner @Repository encima de la interfaz ServiceBuscarClient.",
+      "OpenFeign no puede usarse junto con Eureka Client."
+    ],
+    ans: 1,
+    exp: "Clase 12 (slide 41): Para que Spring escanee y genere los proxies/beans de las interfaces @FeignClient, la clase principal debe llevar @EnableFeignClients."
+  },
+  {
+    id: 6, topic: "Clase 12", diff: "Difícil",
+    q: "Observa este cliente OpenFeign. ¿Cuál de los siguientes defectos impedirá que compile o funcione contra service-employee-hr?",
+    code: `@FeignClient(name = "service-employee-hr")
+public class ServiceBuscarClient {
+
+    @GetMapping("/rh/empleado/ordenarpor/{ordercolum}")
+    String listar(@PathVariable("ordercolum") String ordercolum);
+}`,
+    options: [
+      "El nombre del microservicio en @FeignClient debe escribirse siempre en MAYÚSCULAS.",
+      "Un FeignClient debe declararse como 'public interface', no como 'public class'.",
+      "El método debe ser obligatoriamente void.",
+      "Debe usarse @PostMapping en lugar de @GetMapping."
+    ],
+    ans: 1,
+    exp: "Clase 12 (slide 42): OpenFeign genera la implementación dinámicamente en tiempo de ejecución a partir de una interfaz (public interface). Una clase con un método sin cuerpo ni siquiera compila."
+  },
+  {
+    id: 7, topic: "Clase 12", diff: "Difícil",
+    q: "Al llamar desde service-buscar-hr a service-employee-hr usando OpenFeign, obtienes: 'feign.FeignException$ServiceUnavailable: [503] Load balancer does not contain an instance for the service service-employee-hr'. ¿Qué significa exactamente?",
+    options: [
+      "Que el método del controlador en service-employee-hr lanzó un NullPointerException.",
+      "Que el cliente Feign consultó su caché local de Eureka y no encontró ninguna instancia activa registrada con el nombre exacto 'service-employee-hr'.",
+      "Que la base de datos MySQL tiene la contraseña incorrecta en service-buscar-hr.",
+      "Que el puerto 8080 del API Gateway está ocupado."
+    ],
+    ans: 1,
+    exp: "El LoadBalancer de Spring Cloud busca en el registro de Eureka instancias UP bajo ese spring.application.name. O el servicio está caído, tiene otro nombre, o el caché de Eureka aún no se refrescó."
+  },
+  {
+    id: 8, topic: "Clase 12", diff: "Medio",
+    q: "Cuando corres dos microservicios en Windows con 'eureka.instance.prefer-ip-address: true' y hay una VPN o adaptador virtual activo, uno llama al otro vía Feign y sale 'java.net.SocketTimeoutException: Connect timed out'. ¿Cómo se soluciona limpiamente en entorno local?",
+    options: [
+      "Cambiando el puerto de Eureka Server a 8080.",
+      "Fijando 'eureka.instance.ip-address: 127.0.0.1' en el application.yml de los microservicios para que se registren con la IP local.",
+      "Eliminando la dependencia spring-cloud-starter-netflix-eureka-client.",
+      "Agregando @EnableEurekaServer en ambos microservicios."
+    ],
+    ans: 1,
+    exp: "Sin ip-address: 127.0.0.1, Eureka puede registrar la IP de una interfaz virtual/VPN (ej. 10.8.0.x) inaccesible localmente, provocando Connect timed out."
+  },
+  {
+    id: 9, topic: "Clase 12", diff: "Difícil",
+    q: "En BuscarController usas Gson para deserializar un arreglo JSON de empleados. ¿Por qué se usa TypeToken<List<Employee>>() {}.getType() en lugar de List.class?",
+    code: `Type listType = new TypeToken<List<Employee>>() {}.getType();
+ArrayList<Employee> list = gson.fromJson(json, listType);`,
+    options: [
+      "Porque Java aplica 'type erasure' a los genéricos en tiempo de ejecución y sin TypeToken Gson no sabría que los elementos internos son Employee (los convertiría en LinkedTreeMap).",
+      "Porque Gson no soporta deserializar arreglos JSON a menos que hereden de JpaRepository.",
+      "Porque List.class solo funciona con XML y no con JSON.",
+      "Es solo estética; gson.fromJson(json, List.class) devuelve exactamente una lista tipada de Employee."
+    ],
+    ans: 0,
+    exp: "Anexo del Examen Final: Debido al type erasure de Java, Gson necesita TypeToken para conocer el tipo genérico concreto Employee y construir objetos Employee en vez de mapas genéricos."
+  },
+  {
+    id: 10, topic: "Clase 12", diff: "Medio",
+    q: "¿Para qué sirve configurar 'instance-id: ${spring.cloud.client.hostname}:${spring.application.name}:${random.int}' en el application.yml de un Eureka Client (Clase 12, slide 29)?",
+    options: [
+      "Para encriptar la contraseña de MySQL automáticamente.",
+      "Para permitir registrar múltiples instancias del mismo microservicio en el mismo host sin que se sobrescriban en Eureka.",
+      "Para desactivar el balanceo de carga de Ribbon/LoadBalancer.",
+      "Para cambiar el puerto HTTP de Tomcat de forma obligatoria."
+    ],
+    ans: 1,
+    exp: "Clase 12 (slide 29) y Clase 13 (slide 12): Si levantas 2 o más copias del mismo servicio en la misma máquina, el sufijo ${random.int} garantiza un instance-id único en Eureka."
+  },
+
+  // === CLASE 13: API GATEWAY, RESILIENCE4J, SWAGGER (13 preguntas) ===
+  {
+    id: 11, topic: "Clase 13", diff: "Medio",
+    q: "En Spring Boot >= 3 / 4 (Clase 13, slide 9), ¿cuál es la dependencia correcta para crear el API Gateway usado por el profesor?",
+    options: [
+      "spring-cloud-starter-netflix-zuul",
+      "spring-cloud-starter-gateway-server-webmvc",
+      "spring-boot-starter-data-jpa",
+      "spring-cloud-starter-netflix-eureka-server"
+    ],
+    ans: 1,
+    exp: "Clase 13 (slides 7 y 9): Zuul quedó obsoleto (<2.4). El profesor utiliza Spring Cloud Gateway Server WebMVC (spring-cloud-starter-gateway-server-webmvc) junto con eureka-client."
+  },
+  {
+    id: 12, topic: "Clase 13", diff: "Medio",
+    q: "En el application.yml del API Gateway, ¿qué significa el prefijo 'lb://' en 'uri: lb://service-employee-hr'?",
+    options: [
+      "Indica que el tráfico viajará cifrado por HTTPS/TLS.",
+      "Indica Load Balancer: el Gateway consulta a Eureka por el servicio 'service-employee-hr' y balancea la carga entre sus instancias activas.",
+      "Indica Local Backup: usa un archivo JSON local si el servicio falla.",
+      "Indica que debe eliminar los primeros dos segmentos de la URL."
+    ],
+    ans: 1,
+    exp: "lb:// activa el enrutamiento con balanceo de carga respaldado por el Discovery (Eureka), evitando hardcodear IPs o puertos."
+  },
+  {
+    id: 13, topic: "Clase 13", diff: "Difícil",
+    q: "Analiza la siguiente ruta del Gateway. Si un cliente envía GET http://localhost:8080/api/employee_plus/filter_word_and_orderby/B/firstname, ¿qué URL final recibe service-buscar-hr?",
+    code: `- id: ruta-filtro
+  uri: lb://service-buscar-hr
+  predicates:
+    - Path=/api/employee_plus/filter_word_and_orderby/**
+    - Method=GET
+  filters:
+    - StripPrefix=2
+    - PrefixPath=/rh/filtrarempleado`,
+    options: [
+      "/rh/filtrarempleado/B/firstname",
+      "/rh/filtrarempleado/filter_word_and_orderby/B/firstname",
+      "/api/rh/filtrarempleado/B/firstname",
+      "/rh/filtrarempleado/firstname"
+    ],
+    ans: 1,
+    exp: "¡Trampa clásica! StripPrefix=2 solo borra '/api' y '/employee_plus', dejando '/filter_word_and_orderby/B/firstname'. Al pegar PrefixPath=/rh/filtrarempleado queda '/rh/filtrarempleado/filter_word_and_orderby/B/firstname' (para que sea correcto hacía falta StripPrefix=3)."
+  },
+  {
+    id: 14, topic: "Clase 13", diff: "Difícil",
+    q: "En el Gateway defines dos rutas: una para GET /api/employee/** y otra para POST /api/employee/**, pero accidentalmente les pones a ambas '- id: service-employee-hr'. ¿Qué problema provoca?",
+    options: [
+      "Ninguno; el id es solo un comentario decorativo.",
+      "El id de cada ruta debe ser único; repetirlo provoca colisión o que una definición sobrescriba/invalide a la otra.",
+      "Spring Cloud Gateway fusiona automáticamente ambos filtros.",
+      "Eureka cambia el nombre del servicio a SERVICE-EMPLOYEE-HR-2."
+    ],
+    ans: 1,
+    exp: "Clase 13 (slide 11, advertencia en rojo del profe): 'spring: cloud: gateway: ... routes: - id: <es único>'. Cada ruta necesita un identificador único (ej. service-employee-get y service-employee-post)."
+  },
+  {
+    id: 15, topic: "Clase 13", diff: "Difícil",
+    q: "En Spring Cloud Gateway WebMVC (Spring Boot 4.1), un estudiante escribe sus rutas directamente debajo de 'spring.cloud.gateway.routes:' (sin 'server.webmvc'). ¿Qué ocurrirá al probar los endpoints en el puerto 8080?",
+    options: [
+      "Funcionará normal porque WebMVC lee ambas claves indistintamente.",
+      "Las rutas no serán registradas por el servidor Gateway WebMVC y todas las peticiones devolverán 404 Not Found.",
+      "El Gateway arrancará en el puerto 8761.",
+      "Spring Boot convertirá automáticamente el proyecto a WebFlux."
+    ],
+    ans: 1,
+    exp: "Clase 13 (slide 11): Con spring-cloud-starter-gateway-server-webmvc, el prefijo de configuración obligatorio es 'spring.cloud.gateway.server.webmvc.routes:'."
+  },
+  {
+    id: 16, topic: "Clase 13", diff: "Medio",
+    q: "¿Cuál es el objetivo principal del patrón Circuit Breaker (implementado por Resilience4j) en una arquitectura de microservicios?",
+    options: [
+      "Aumentar la velocidad de las consultas SQL en MySQL.",
+      "Evitar fallos en cascada cuando un microservicio dependiente falla o tarda demasiado, respondiendo rápido (con fallback) y dando tiempo a que se recupere.",
+      "Reemplazar al Eureka Server para el descubrimiento de servicios.",
+      "Comprimir las respuestas JSON con GZIP."
+    ],
+    ans: 1,
+    exp: "Clase 12 (slide 14) y Clase 13 (slides 16–18): El cortocircuito evita que un servicio caído o lento sature hilos y tumbe en cascada a los demás microservicios."
+  },
+  {
+    id: 17, topic: "Clase 13", diff: "Medio",
+    q: "¿Cuáles son los 3 estados del patrón Circuit Breaker y cuál es su estado inicial por defecto?",
+    options: [
+      "ACTIVO, PAUSADO y DETENIDO (inicia en PAUSADO).",
+      "CERRADO (Closed), ABIERTO (Open) y SEMI-ABIERTO (Half-Open); por defecto inicia en CERRADO.",
+      "UP, DOWN y UNKNOWN; por defecto inicia en UNKNOWN.",
+      "ABIERTO, CERRADO y REINICIANDO; por defecto inicia en ABIERTO."
+    ],
+    ans: 1,
+    exp: "Clase 13 (slides 18–19): Por defecto está Cerrado (pasan las peticiones). Si la tasa de fallas supera el umbral, pasa a Abierto (no llama al servicio). Tras waitDurationInOpenState pasa a Semi-Abierto para probar si ya se recuperó."
+  },
+  {
+    id: 18, topic: "Clase 13", diff: "Difícil",
+    q: "Un Circuit Breaker tiene: sliding-window-size: 10, minimum-number-of-calls: 5, failure-rate-threshold: 50. Si las primeras 4 llamadas fallan (100% de error), ¿en qué estado se encuentra el circuito tras la 4ta llamada?",
+    options: [
+      "OPEN, porque 100% es mayor que 50%.",
+      "HALF_OPEN, esperando la quinta llamada.",
+      "CLOSED, porque aún no se ha alcanzado minimum-number-of-calls (5) para calcular la tasa de error.",
+      "DISABLED, porque fallaron 4 seguidas."
+    ],
+    ans: 2,
+    exp: "Clase 13 (slide 21): minimumNumberOfCalls define el mínimo de llamadas necesarias antes de que Resilience4j evalúe la tasa de fallas. Con 4 llamadas todavía sigue CLOSED; recién a la 5ta evalúa y abre el circuito."
+  },
+  {
+    id: 19, topic: "Clase 13", diff: "Difícil",
+    q: "Un Circuit Breaker está en estado OPEN (wait-duration-in-open-state: 10s, permitted-number-of-calls-in-half-open-state: 3, failure-rate-threshold: 50). Pasan 10 segundos y pasa a HALF_OPEN. De las 3 llamadas de prueba, 2 fallan y 1 tiene éxito. ¿Qué ocurre ahora?",
+    options: [
+      "Vuelve a CLOSED porque al menos 1 llamada tuvo éxito.",
+      "Vuelve a OPEN porque la tasa de fallas en HALF_OPEN (66.7%) superó el umbral de 50%.",
+      "Se queda permanentemente en HALF_OPEN.",
+      "Reinicia el servidor Eureka."
+    ],
+    ans: 1,
+    exp: "Clase 13 (slides 18–19): En estado Semi-Abierto se realizan las N llamadas permitidas; si su tasa de fallas supera el umbral (2/3 = 66.7% >= 50%), el circuito vuelve a estado Abierto."
+  },
+  {
+    id: 20, topic: "Clase 13", diff: "Difícil",
+    q: "En este controlador, al apagar service-addition el cliente recibe un error 500 en lugar de 'Calculator : Wait'. ¿Cuál es el error exacto?",
+    code: `@GetMapping("/addcalculator/{a}/{b}")
+public String add(@PathVariable("a") int a, @PathVariable("b") int b) {
+    CircuitBreaker breaker = circuitBreakerFactory.create("addcalculator");
+    String suma = serviceAdditionClient.addition(a, b);
+    return breaker.run(() -> "Calculator : " + suma,
+                       throwable -> "Calculator : Wait");
+}`,
+    options: [
+      "Falta poner @PostMapping en lugar de @GetMapping.",
+      "La llamada 'serviceAdditionClient.addition(a, b)' quedó FUERA del bloque breaker.run(...), por lo que la excepción ocurre antes de que el Circuit Breaker pueda capturarla.",
+      "El nombre 'addcalculator' debe empezar con mayúscula.",
+      "El parámetro throwable debe llamarse obligatoriamente e."
+    ],
+    ans: 1,
+    exp: "Clase 13 (slide 25): Todo código propenso a fallar (especialmente la llamada Feign) debe ejecutarse DENTRO de la lambda principal de breaker.run(() -> { ... }, throwable -> { ... })."
+  },
+  {
+    id: 21, topic: "Clase 13", diff: "Medio",
+    q: "En Resilience4j, ¿qué controla el parámetro 'slowCallDurationThreshold: 60000 ms' junto con 'slowCallRateThreshold: 100'?",
+    options: [
+      "Cuántos megabytes de RAM puede usar el microservicio.",
+      "Define a partir de cuánto tiempo (60s) una llamada se considera 'lenta' y qué porcentaje de llamadas lentas hace que el circuito se abra.",
+      "El tiempo de renovación del lease en Eureka Server.",
+      "El tiempo que dura un token de Firebase Authentication."
+    ],
+    ans: 1,
+    exp: "Clase 13 (slide 20): Un microservicio puede no lanzar excepciones sino responder demasiado lento; si el porcentaje de llamadas que superan slowCallDurationThreshold alcanza slowCallRateThreshold, el circuito se abre."
+  },
+  {
+    id: 22, topic: "Clase 13", diff: "Medio",
+    q: "Al centralizar Swagger/OpenAPI en el API Gateway (Clase 13, slides 34–35), ¿para qué sirve configurar 'new Server().url(\"/api\")' en la clase OpenApiConfig del microservicio?",
+    options: [
+      "Para que el microservicio solo acepte peticiones de Postman y bloquee Chrome.",
+      "Para que al presionar 'Try it out / Execute' en Swagger UI (abierto en el puerto del Gateway), las peticiones se envíen con el prefijo '/api' a través del Gateway en lugar de intentar llamar directo al puerto interno.",
+      "Para habilitar la conexión a MySQL desde Swagger.",
+      "Para desactivar CORS en el navegador."
+    ],
+    ans: 1,
+    exp: "Clase 13 (slide 34): Sin definir el Server '/api', Swagger UI construiría las URLs sin el prefijo del Gateway y las pruebas desde 'Try it out' darían 404."
+  },
+  {
+    id: 23, topic: "Clase 13", diff: "Difícil",
+    q: "En el Gateway agregas la ruta '/addition-docs/v3/api-docs' → 'lb://service-addition' con 'RewritePath=/addition-docs/v3/api-docs,/v3/api-docs', y en Swagger UI (http://localhost:8090/swagger-ui/index.html) seleccionas 'addition-service' y haces clic en Execute. Te da 404 en '/api/addition/1/2' aunque los docs sí cargaron. ¿Qué falta revisar?",
+    options: [
+      "Falta agregar la dependencia mysql-connector-j en el Gateway.",
+      "Que exista una ruta en el Gateway que enrute '/api/addition/**' hacia 'lb://service-addition' (por ejemplo con StripPrefix=1) para atender la petición real de Execute.",
+      "Que Eureka Server tenga el puerto 8090.",
+      "Que el microservicio tenga @EnableEurekaServer."
+    ],
+    ans: 1,
+    exp: "Cargar los docs usa la ruta '/addition-docs/v3/api-docs', pero presionar Execute hace una petición HTTP real a '/api/addition/1/2', que necesita su propia ruta configurada en el Gateway."
+  },
+
+  // === CLASE 14: DOCKER Y DESPLIEGUE DE MICROSERVICIOS (7 preguntas) ===
+  {
+    id: 24, topic: "Clase 14", diff: "Medio",
+    q: "En la Clase 14, el profesor ejecuta 'docker network create springcloud' antes de levantar los contenedores. ¿Cuál es la función de esta Bridge Network?",
+    options: [
+      "Publicar automáticamente las imágenes en Docker Hub.",
+      "Permitir que todos los contenedores conectados a esa red se comuniquen entre sí usando sus nombres de contenedor (--name) como hostname DNS interno.",
+      "Compilar los archivos .jar sin necesidad de Maven.",
+      "Aumentar la memoria RAM asignada a Docker Desktop."
+    ],
+    ans: 1,
+    exp: "Clase 14 (slides 5–6): Una red bridge definida por el usuario habilita resolución DNS interna por nombre de contenedor (por eso un contenedor puede resolver 'eureka-server')."
+  },
+  {
+    id: 25, topic: "Clase 14", diff: "Difícil",
+    q: "Observa este Dockerfile de la Clase 14 (slide 15). ¿Por qué se pasa el argumento '--eureka.client.service-url.defaultZone=http://eureka-server:8761/eureka' en el ENTRYPOINT?",
+    code: `FROM eclipse-temurin:17
+EXPOSE 8010
+COPY "target/Clase13_EurekaClient_Addition-0.0.1-SNAPSHOT.jar" /tmp
+WORKDIR /tmp
+ENTRYPOINT ["java","-jar","Clase13_EurekaClient_Addition-0.0.1-SNAPSHOT.jar","--eureka.client.service-url.defaultZone=http://eureka-server:8761/eureka"]`,
+    options: [
+      "Porque dentro de un contenedor Docker, 'localhost' apunta al propio contenedor y NO al contenedor donde corre Eureka; usando 'eureka-server' (el --name del contenedor en la red springcloud) sí logra conectarse.",
+      "Porque Docker no soporta el puerto 8761 por defecto.",
+      "Porque sin ese parámetro Java 17 no puede ejecutar archivos .jar.",
+      "Para que el microservicio se convierta en un Eureka Server secundario."
+    ],
+    ans: 0,
+    exp: "Clase 14 (slides 12, 15, 19, 22): En contenedores aislados, localhost es el propio contenedor. Sobrescribir defaultZone con el nombre del contenedor Eureka ('eureka-server') permite el registro dentro de la red bridge 'springcloud'."
+  },
+  {
+    id: 26, topic: "Clase 14", diff: "Medio",
+    q: "Si ejecutas 'docker build -t service-addition:v1 .' sin haber ejecutado antes 'mvn package' (o Build/Package en Maven), ¿en qué paso fallará el Dockerfile del profesor?",
+    options: [
+      "En FROM eclipse-temurin:17.",
+      "En EXPOSE 8010.",
+      "En COPY \"target/...-0.0.1-SNAPSHOT.jar\" /tmp, porque el archivo .jar todavía no existe en la carpeta target/.",
+      "No falla; docker build ejecuta Maven automáticamente."
+    ],
+    ans: 2,
+    exp: "El Dockerfile de la Clase 14 copia el .jar ya compilado desde target/. Si no empaquetaste el proyecto con Maven primero, la instrucción COPY falla al no encontrar el archivo."
+  },
+  {
+    id: 27, topic: "Clase 14", diff: "Difícil",
+    q: "El profesor levanta una segunda instancia de service-addition con el siguiente comando (Clase 14, slide 18). ¿Qué hace exactamente '-e server.port=8011' y qué sucede si lo omites dejando '-p 8011:8011'?",
+    code: `docker run -p 8011:8011 -e server.port=8011 --name service-addition-1 --network springcloud service-addition:v1`,
+    options: [
+      "Inyecta una variable de entorno que sobrescribe server.port dentro de Spring Boot a 8011; si se omite, Spring escucharía en 8010 dentro del contenedor y el mapeo 8011:8011 no respondería (y Eureka registraría 8010).",
+      "Cambia el puerto del Eureka Server a 8011.",
+      "Crea una nueva imagen llamada service-addition:8011.",
+      "Detiene automáticamente el primer contenedor service-addition."
+    ],
+    ans: 0,
+    exp: "Clase 14 (slide 18): '-e server.port=8011' hace que la app Spring dentro del segundo contenedor escuche en 8011 y se registre en Eureka con ese puerto, logrando tener UP(2) instancias balanceadas."
+  },
+  {
+    id: 28, topic: "Clase 14", diff: "Medio",
+    q: "Según la Clase 14 (slide 4), ¿cuál es el equivalente a Docker Hub en Google Cloud y en AWS respectivamente?",
+    options: [
+      "Cloud Firestore y DynamoDB.",
+      "Artifact Registry (Google Cloud) y AWS Elastic Container Registry - ECR (Amazon).",
+      "Cloud Run y EC2.",
+      "App Engine y S3."
+    ],
+    ans: 1,
+    exp: "Clase 14 (slide 4): Para almacenar y descargar imágenes Docker en la nube existen Docker Hub, Artifact Registry (GCP) y Amazon ECR (AWS)."
+  },
+  {
+    id: 29, topic: "Clase 14", diff: "Difícil",
+    q: "En el panel de Eureka (Clase 14, slide 25) ves: 'SERVICE-ADDITION -> UP (2)'. Cuando el API Gateway recibe 4 peticiones seguidas a '/api/addition/1/2' usando 'uri: lb://service-addition', ¿cómo se distribuyen?",
+    options: [
+      "Todas van siempre a la primera instancia porque Eureka solo guarda una IP.",
+      "El Load Balancer del Gateway distribuye las peticiones entre las 2 instancias activas (por defecto Round-Robin), y si una cae, redirige el tráfico a la instancia que sigue viva.",
+      "El Gateway devuelve error 503 por ambigüedad de instancias.",
+      "Ambas instancias responden a la vez y se concatenan los resultados."
+    ],
+    ans: 1,
+    exp: "Clase 13 (slides 4–5) y Clase 14 (slide 25): Spring Cloud LoadBalancer reparte la carga entre las instancias UP registradas bajo el mismo nombre en Eureka, dando escalabilidad y alta disponibilidad."
+  },
+  {
+    id: 30, topic: "Clase 13", diff: "Difícil",
+    q: "Tienes una app frontend/Swagger en otro dominio/puerto llamando a tu API Gateway y el navegador bloquea la petición por política de mismo origen (CORS). ¿Qué configuración de la Clase 13 (slide 35) resuelve esto de forma centralizada en el Gateway?",
+    options: [
+      "Agregar @EnableFeignClients en el Gateway.",
+      "Configurar 'spring.cloud.gateway.globalcors.cors-configurations' permitiendo orígenes, métodos (GET, POST, PUT, DELETE, OPTIONS) y headers.",
+      "Cambiar 'register-with-eureka' a false en el Gateway.",
+      "Usar StripPrefix=0 en todas las rutas."
+    ],
+    ans: 1,
+    exp: "Clase 13 (slide 35): El bloque globalcors en application.yml del API Gateway gestiona los encabezados CORS para todos los microservicios detrás del Gateway en un solo lugar."
+  }
+];
+
+let order = QUESTIONS.map((_, i) => i);
+let answers = {}; // question.id -> chosenIndex
+let currentFilter = 'ALL';
+
+function escapeHtml(str) {
+  return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+}
+
+function getFilteredIndices() {
+  return order.filter(idx => {
+    const q = QUESTIONS[idx];
+    if (currentFilter === 'ALL') return true;
+    if (currentFilter === 'Difícil') return q.diff === 'Difícil';
+    return q.topic === currentFilter;
+  });
+}
+
+function renderQuiz() {
+  const root = document.getElementById('quiz-root');
+  root.innerHTML = '';
+  const visible = getFilteredIndices();
+
+  visible.forEach((idx, displayNum) => {
+    const q = QUESTIONS[idx];
+    const chosen = answers[q.id];
+    const isAnswered = chosen !== undefined;
+    const isCorrect = chosen === q.ans;
+
+    const card = document.createElement('div');
+    card.className = 'card' + (isAnswered ? (isCorrect ? ' answered-ok' : ' answered-bad') : '');
+
+    let codeHtml = q.code ? `<pre class="code-block">${escapeHtml(q.code)}</pre>` : '';
+    const letters = ['A', 'B', 'C', 'D'];
+
+    const optsHtml = q.options.map((opt, oi) => {
+      let cls = 'opt-btn';
+      if (isAnswered) {
+        if (oi === q.ans) cls += ' correct';
+        else if (oi === chosen) cls += ' wrong';
+      }
+      return `
+        <button class="${cls}" ${isAnswered ? 'disabled' : ''} onclick="choose(${q.id}, ${oi})">
+          <span class="opt-letter">${letters[oi]}</span>
+          <span>${escapeHtml(opt)}</span>
+        </button>
+      `;
+    }).join('');
+
+    const fbClass = isAnswered ? (isCorrect ? 'feedback show ok' : 'feedback show bad') : 'feedback';
+    const fbTitle = isCorrect ? '¡Correcto!' : `Incorrecto — La respuesta correcta es la ${letters[q.ans]}.`;
+
+    card.innerHTML = `
+      <div class="card-meta">
+        <span class="q-num">Pregunta ${displayNum + 1} de ${visible.length}</span>
+        <div class="badges">
+          <span class="badge b-topic">${q.topic}</span>
+          <span class="badge ${q.diff === 'Difícil' ? 'b-dificil' : 'b-medio'}">${q.diff}</span>
+        </div>
+      </div>
+      <p class="q-text">${escapeHtml(q.q)}</p>
+      ${codeHtml}
+      <div class="options">${optsHtml}</div>
+      <div class="${fbClass}">
+        <strong>${fbTitle}</strong><br/>${escapeHtml(q.exp)}
+      </div>
+    `;
+    root.appendChild(card);
+  });
+
+  updateStats();
+}
+
+function choose(qid, optIndex) {
+  if (answers[qid] !== undefined) return;
+  answers[qid] = optIndex;
+  renderQuiz();
+}
+
+function updateStats() {
+  const total = QUESTIONS.length;
+  let ok = 0, bad = 0;
+  QUESTIONS.forEach(q => {
+    if (answers[q.id] !== undefined) {
+      if (answers[q.id] === q.ans) ok++;
+      else bad++;
+    }
+  });
+  const done = ok + bad;
+  const grade = ((ok / total) * 20).toFixed(1);
+
+  document.getElementById('st-ok').textContent = `Correctas: ${ok}`;
+  document.getElementById('st-bad').textContent = `Incorrectas: ${bad}`;
+  document.getElementById('st-rem').textContent = `Faltan: ${total - done}`;
+  document.getElementById('st-grade').textContent = `Nota: ${grade} / 20`;
+  document.getElementById('progress-fill').style.width = `${(done / total) * 100}%`;
+
+  const sumCard = document.getElementById('summary-card');
+  if (done === total) {
+    sumCard.classList.add('show');
+    const pct = Math.round((ok / total) * 100);
+    let msg = pct >= 85 ? '¡Excelente dominio! Estás más que listo para el examen final.'
+            : pct >= 65 ? '¡Buen nivel! Repasa las preguntas que fallaste para asegurar nota alta.'
+            : 'Buen intento de diagnóstico. Revisa las explicaciones de las incorrectas y vuelve a intentarlo.';
+    document.getElementById('summary-msg').textContent = msg;
+
+    const byTopic = ['Clase 12', 'Clase 13', 'Clase 14'].map(t => {
+      const qs = QUESTIONS.filter(q => q.topic === t);
+      const tOk = qs.filter(q => answers[q.id] === q.ans).length;
+      return `<div class="summary-box"><div class="big">${tOk}/${qs.length}</div><div class="lbl">${t}</div></div>`;
+    }).join('');
+
+    document.getElementById('summary-grid').innerHTML = `
+      <div class="summary-box"><div class="big">${grade} / 20</div><div class="lbl">Nota Vigesimal (${pct}%)</div></div>
+      ${byTopic}
+    `;
+  } else {
+    sumCard.classList.remove('show');
+  }
+}
+
+function setFilter(f, btn) {
+  currentFilter = f;
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  renderQuiz();
+}
+
+function shuffleQuestions() {
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  renderQuiz();
+}
+
+function resetQuiz() {
+  answers = {};
+  renderQuiz();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+renderQuiz();
+</script>
+</body>
+</html>
